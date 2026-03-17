@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday Modupeoluwa 🎂</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #e8b86d;
+      --gold-light: #f5d89e;
+      --rose: #e87b8a;
+      --blush: #f7c5cd;
+      --cream: #fdf6ee;
+      --deep: #2a1a2e;
+      --plum: #6b3a6b;
+      --bg: #1a0f1e;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* ─── CONFETTI CANVAS ─── */
+    #confetti-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 30%, rgba(232,184,109,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 50% at 20% 80%, rgba(232,123,138,0.15) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 80% 70%, rgba(107,58,107,0.25) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .sparkle-ring {
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      border: 1px solid rgba(232,184,109,0.12);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      animation: rotateSlow 30s linear infinite;
+    }
+    .sparkle-ring::before {
+      content: '';
+      position: absolute;
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      border: 1px dashed rgba(232,123,138,0.15);
+      transform: scale(1.15);
+    }
+    @keyframes rotateSlow { to { transform: translate(-50%,-50%) rotate(360deg); } }
+
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(232,184,109,0.35);
+      padding: 0.4rem 1.2rem;
+      border-radius: 999px;
+      margin-bottom: 2rem;
+      animation: fadeUp 0.8s ease both;
+      backdrop-filter: blur(4px);
+      background: rgba(232,184,109,0.06);
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 9vw, 7rem);
+      font-weight: 900;
+      line-height: 1.0;
+      animation: fadeUp 0.9s 0.15s ease both;
+    }
+
+    .hero-title .line1 {
+      display: block;
+      color: var(--cream);
+      font-style: italic;
+    }
+    .hero-title .line2 {
+      display: block;
+      background: linear-gradient(135deg, var(--gold-light), var(--rose), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-style: normal;
+      letter-spacing: -0.01em;
+    }
+    .hero-title .line3 {
+      display: block;
+      font-size: clamp(1.5rem, 5vw, 3.5rem);
+      color: var(--blush);
+      font-style: italic;
+      font-weight: 400;
+      margin-top: 0.3em;
+    }
+
+    .hero-emoji {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      margin: 1.5rem 0;
+      animation: fadeUp 1s 0.3s ease both, bounce 2s 1.5s ease-in-out infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .hero-date {
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      color: rgba(247,197,205,0.6);
+      margin-top: 1.5rem;
+      animation: fadeUp 1s 0.5s ease both;
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      color: rgba(255,255,255,0.3);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      animation: fadeUp 1s 1s ease both;
+    }
+    .scroll-cue .arrow {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, transparent, rgba(232,184,109,0.5));
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.2); }
+    }
+
+    /* ─── SLIDESHOW SECTION ─── */
+    .slideshow-section {
+      position: relative;
+      z-index: 1;
+      padding: 6rem 2rem;
+      text-align: center;
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      font-style: italic;
+      color: var(--cream);
+      margin-bottom: 3.5rem;
+    }
+
+    .slideshow-wrapper {
+      position: relative;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+.slides-container {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  aspect-ratio: 4/3;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(232,184,109,0.2),
+    0 30px 80px rgba(0,0,0,0.6),
+    0 0 60px rgba(232,184,109,0.06);
+}
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      transform: scale(1.04);
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Placeholder slides with warm gradient backgrounds */
+    .slide-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide-placeholder::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(26,15,30,0.7) 0%, transparent 50%);
+    }
+
+    .placeholder-icon {
+      font-size: 4rem;
+      z-index: 1;
+      opacity: 0.4;
+    }
+
+    .placeholder-text {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      z-index: 1;
+    }
+
+    /* Real photo slides */
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .slide-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0; right: 0;
+      padding: 2rem 1.5rem 1.5rem;
+      background: linear-gradient(to top, rgba(26,15,30,0.95), transparent);
+      z-index: 2;
+      text-align: left;
+    }
+
+    .slide-caption .caption-text {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--cream);
+    }
+
+    .slide-caption .caption-date {
+      font-size: 0.72rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      margin-top: 0.3rem;
+    }
+
+    /* Nav buttons */
+    .slide-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      border: 1px solid rgba(232,184,109,0.3);
+      background: rgba(26,15,30,0.7);
+      backdrop-filter: blur(8px);
+      color: var(--gold);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.3s;
+      z-index: 10;
+    }
+    .slide-btn:hover {
+      background: rgba(232,184,109,0.2);
+      border-color: var(--gold);
+      transform: translateY(-50%) scale(1.08);
+    }
+    .slide-btn.prev { left: -24px; }
+    .slide-btn.next { right: -24px; }
+
+    /* Dots */
+    .slide-dots {
+      display: flex;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-top: 1.8rem;
+    }
+    .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: rgba(232,184,109,0.25);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .dot.active {
+      background: var(--gold);
+      transform: scale(1.4);
+      box-shadow: 0 0 8px rgba(232,184,109,0.5);
+    }
+
+    /* ─── WISHES SECTION ─── */
+    .wishes-section {
+      position: relative;
+      z-index: 1;
+      padding: 6rem 2rem;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .wishes-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .wishes-card {
+      position: relative;
+      background: linear-gradient(135deg, rgba(232,184,109,0.06), rgba(232,123,138,0.04));
+      border: 1px solid rgba(232,184,109,0.15);
+      border-radius: 20px;
+      padding: 3rem 3.5rem;
+      margin-bottom: 2rem;
+      backdrop-filter: blur(4px);
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .wishes-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3), 0 0 30px rgba(232,184,109,0.06);
+    }
+    .wishes-card::before {
+      content: '\201C';
+      position: absolute;
+      top: -1rem;
+      left: 2rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 8rem;
+      color: rgba(232,184,109,0.08);
+      line-height: 1;
+      pointer-events: none;
+    }
+    .wishes-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px; height: 100%;
+      background: linear-gradient(to bottom, var(--gold), var(--rose));
+      border-radius: 3px 0 0 3px;
+    }
+
+    .wish-text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1rem, 2.5vw, 1.22rem);
+      line-height: 1.85;
+      color: rgba(247,197,205,0.92);
+      font-style: italic;
+      position: relative;
+      z-index: 1;
+    }
+
+    .wish-signature {
+      margin-top: 1.5rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ─── FOOTER ─── */
+    .footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 5rem 2rem 4rem;
+      border-top: 1px solid rgba(232,184,109,0.08);
+    }
+
+    .footer-big {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 8vw, 5rem);
+      font-weight: 900;
+      font-style: italic;
+      background: linear-gradient(135deg, var(--gold), var(--rose), var(--gold-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.1;
+    }
+
+    .footer-sub {
+      margin-top: 1rem;
+      color: rgba(255,255,255,0.3);
+      font-size: 0.82rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    /* ─── FLOATING PARTICLES ─── */
+    .particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      font-size: 1.2rem;
+      animation: floatParticle linear infinite;
+      opacity: 0;
+    }
+    @keyframes floatParticle {
+      0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.6; }
+      90% { opacity: 0.4; }
+      100% { transform: translateY(-20vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* ─── UTILS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .divider {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      margin: 1.5rem auto;
+    }
+
+    /* Slide backgrounds */
+    .bg1 { background: linear-gradient(135deg, #3d1f3d, #6b3a6b, #2a1a2e); }
+    .bg2 { background: linear-gradient(135deg, #2a1a35, #5a2d4a, #1a0f1e); }
+    .bg3 { background: linear-gradient(135deg, #1f2a3d, #2d4a5a, #0f1a1e); }
+    .bg4 { background: linear-gradient(135deg, #3d2a1a, #6b5a3a, #2a1a0f); }
+    .bg5 { background: linear-gradient(135deg, #2a3d1a, #4a6b3a, #1a2a0f); }
+
+    @media (max-width: 600px) {
+      .slide-btn.prev { left: -16px; }
+      .slide-btn.next { right: -16px; }
+      .wishes-card { padding: 2rem 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="sparkle-ring"></div>
+  <div class="tag">✨ Today is a very special day ✨</div>
+  <h1 class="hero-title">
+    <span class="line1">Happy Birthday</span>
+    <span class="line2">Modupeoluwa</span>
+    <span class="line3">You deserve all the joy in the world 🌸</span>
+  </h1>
+  <div class="hero-emoji">🎂🎉🥂</div>
+  <p class="hero-date">Celebrating you today &amp; always</p>
+
+  <div class="scroll-cue">
+    <span>Our Moments</span>
+    <div class="arrow"></div>
+  </div>
+</section>
+
+<!-- ── SLIDESHOW ── -->
+<section class="slideshow-section">
+  <p class="section-label">💫 A little gallery just for you</p>
+  <h2 class="section-title">Our Moments Together</h2>
+
+  <div class="slideshow-wrapper">
+    <div class="slides-container">
+
+      <!-- SLIDE 1 -->
+      <div class="slide active">
+        <img src="No1.jpg" alt="Moment 1" style="width:100%;height:100%;object-fit:cover;">
+        <div class="slide-caption">
+          <div class="caption-text">🌟</div>
+          <div class="caption-date"></div>
+        </div>
+      </div>
+
+      <!-- SLIDE 2 -->
+      <div class="slide">
+        <img src="No2.jpg" alt="Moment 2" style="width:100%;height:100%;object-fit:cover;">
+        <div class="slide-caption">
+          <div class="caption-text">That time we couldn't stop laughing 😂</div>
+          <div class="caption-date"></div>
+        </div>
+      </div>
+
+      <!-- SLIDE 3 -->
+      <div class="slide">
+        <img src="No3.jpg" alt="Moment 3" style="width:100%;height:100%;object-fit:cover;">
+        <div class="slide-caption">
+          <div class="caption-text">Good food, better company 🍽️</div>
+          <div class="caption-date"></div>
+        </div>
+      </div>
+
+      <!-- SLIDE 4 -->
+      <div class="slide">
+        <img src="No4.jpg" alt="Moment 4" style="width:100%;height:100%;object-fit:cover;">
+        <div class="slide-caption">
+          <div class="caption-text">Every vibe, every moment 🔥</div>
+          <div class="caption-date"></div>
+        </div>
+      </div>
+
+      <!-- SLIDE 5 -->
+      <div class="slide">
+        <img src="No5.jpg" alt="Moment 5" style="width:100%;height:100%;object-fit:cover;">
+        <div class="slide-caption">
+          <div class="caption-text">And many more memories to come 🌸</div>
+          <div class="caption-date">Forever &amp; always</div>
+        </div>
+      </div>
+
+    </div><!-- /slides-container -->
+
+    <button class="slide-btn prev" onclick="changeSlide(-1)">&#8592;</button>
+    <button class="slide-btn next" onclick="changeSlide(1)">&#8594;</button>
+  </div><!-- /slideshow-wrapper -->
+
+  <div class="slide-dots" id="dots"></div>
+</section>
+    <button class="slide-btn prev" onclick="changeSlide(-1)">&#8592;</button>
+    <button class="slide-btn next" onclick="changeSlide(1)">&#8594;</button>
+  </div><!-- /slideshow-wrapper -->
+
+  <div class="slide-dots" id="dots"></div>
+</section>
+
+<!-- ── WISHES ── -->
+<section class="wishes-section">
+  <div class="wishes-header">
+    <p class="section-label">💌 From the heart</p>
+    <h2 class="section-title">Birthday Wishes</h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="wishes-card">
+    <p class="wish-text">
+      Modupeoluwa, your name alone means "I have something to be grateful for" — and honestly, having you as a friend is exactly that. Every moment with you is a memory I hold tight. You walk into rooms and make them lighter, and you walk into people's lives and make them better. That's rare, and that's you.
+    </p>
+    <p class="wish-signature">— On your birthday 🌸</p>
+  </div>
+
+  <div class="wishes-card">
+    <p class="wish-text">
+      May this year be the most beautiful chapter yet. May every door you knock on swing wide open for you. May your laughter be louder, your blessings be bigger, and may God keep you in a way that makes even strangers know something special is upon your life. You deserve every single good thing.
+    </p>
+    <p class="wish-signature">— Wishing you abundance 🥂</p>
+  </div>
+
+  <div class="wishes-card">
+    <p class="wish-text">
+      Thank you for being real. For being the kind of friend that shows up — not just on the good days, but when it matters. The laughs, the long talks, the random moments — I wouldn't trade any of it. Here's to you, Modupeoluwa. May your birthday be as warm and wonderful as you are to everyone around you. Happy birthday, bestie. 🎂
+    </p>
+    <p class="wish-signature">— Always got your back 💛</p>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer class="footer">
+  <div class="footer-big">Happy Birthday,<br/>Modupeoluwa! 🎉</div>
+  <div class="footer-sub">With love &amp; all the vibes — today &amp; always</div>
+</footer>
+
+<script>
+  /* ── SLIDESHOW ── */
+  let current = 0;
+  const slides = document.querySelectorAll('.slide');
+  const dotsContainer = document.getElementById('dots');
+
+  // Build dots
+  slides.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.onclick = () => goTo(i);
+    dotsContainer.appendChild(d);
+  });
+
+  function goTo(n) {
+    slides[current].classList.remove('active');
+    dotsContainer.children[current].classList.remove('active');
+    current = (n + slides.length) % slides.length;
+    slides[current].classList.add('active');
+    dotsContainer.children[current].classList.add('active');
+  }
+
+  function changeSlide(dir) { goTo(current + dir); }
+
+  // Auto-advance
+  setInterval(() => changeSlide(1), 4500);
+
+  /* ── FLOATING PARTICLES ── */
+  const emojis = ['🌸', '✨', '🎀', '💛', '🌟', '🥂', '🎊', '💫', '🌺', '🎂'];
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.animationDuration = (12 + Math.random() * 18) + 's';
+    p.style.animationDelay = (Math.random() * 20) + 's';
+    p.style.fontSize = (0.9 + Math.random() * 0.8) + 'rem';
+    document.body.appendChild(p);
+  }
+
+  /* ── CONFETTI ── */
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  });
+
+  const colors = ['#e8b86d','#e87b8a','#f7c5cd','#f5d89e','#c97bb5','#fff'];
+  const pieces = Array.from({length: 90}, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height - canvas.height,
+    w: 6 + Math.random() * 8,
+    h: 10 + Math.random() * 10,
+    color: colors[Math.floor(Math.random() * colors.length)],
+    rot: Math.random() * Math.PI * 2,
+    rotSpeed: (Math.random() - 0.5) * 0.08,
+    vx: (Math.random() - 0.5) * 1.5,
+    vy: 1.2 + Math.random() * 2.5,
+    opacity: 0.6 + Math.random() * 0.4,
+  }));
+
+  function drawConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => {
+      ctx.save();
+      ctx.globalAlpha = p.opacity * 0.7;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+      ctx.restore();
+
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.rotSpeed;
+
+      if (p.y > canvas.height + 20) {
+        p.y = -20;
+        p.x = Math.random() * canvas.width;
+      }
+    });
+    requestAnimationFrame(drawConfetti);
+  }
+  drawConfetti();
+
+  /* ── KEYBOARD NAV ── */
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') changeSlide(-1);
+    if (e.key === 'ArrowRight') changeSlide(1);
+  });
+</script>
+</body>
+</html>
